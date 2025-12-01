@@ -1,0 +1,21 @@
+﻿@model Registration.Models.Course
+
+@{
+    ViewData["Title"] = "Course Details";
+}
+
+<div class="card">
+    <div class="card-header">
+        <h5>Course Details</h5>
+    </div>
+
+    <div class="card-body">
+        <p><strong>Title:</strong> @Model.Title</p>
+        <p><strong>Description:</strong> @Model.Description</p>
+        <p><strong>Duration (Weeks):</strong> @Model.DurationWeeks</p>
+        <p><strong>Fee:</strong> $@Model.Fee</p>
+
+        <a href="/Course/Edit/@Model.Id" class="btn btn-warning">Edit</a>
+        <a href="/Course/Index" class="btn btn-secondary">Back</a>
+    </div>
+</div>

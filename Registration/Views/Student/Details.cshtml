@@ -1,0 +1,54 @@
+﻿@model Registration.Models.Student
+@{
+    ViewData["Title"] = "Student Details";
+}
+
+<div class="container mt-4">
+    <h2 class="text-info">
+        <i class="bi bi-eye"></i> Student Details
+    </h2>
+
+    <div class="card shadow-sm mt-3">
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Name</dt>
+                <dd class="col-sm-9">@Model.Name</dd>
+
+                <dt class="col-sm-3">Date of Birth</dt>
+                <dd class="col-sm-9">@Model.DateOfBirth.ToShortDateString()</dd>
+
+                <dt class="col-sm-3">Email</dt>
+                <dd class="col-sm-9">@Model.Email</dd>
+
+                <dt class="col-sm-3">Phone No</dt>
+                <dd class="col-sm-9">@Model.PhoneNo</dd>
+
+                <dt class="col-sm-3">Gender</dt>
+                <dd class="col-sm-9">@Model.Gender</dd>
+
+                <dt class="col-sm-3">Course</dt>
+                <dd class="col-sm-9">@Model.Course</dd>
+
+
+                <dt class="col-sm-3">Address</dt>
+                <dd class="col-sm-9">@Model.Address</dd>
+
+                <dt class="col-sm-3">Photo</dt>
+                <dd class="col-sm-9">
+                    @if (!string.IsNullOrEmpty(Model.PhotoPath))
+                    {
+                        <img src="@Model.PhotoPath" class="img-thumbnail" style="width:150px;" />
+                    }
+                    else
+                    {
+                        <span class="text-muted">No photo uploaded</span>
+                    }
+                </dd>
+            </dl>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left-circle"></i> Back
+            </a>
+        </div>
+    </div>
+</div>

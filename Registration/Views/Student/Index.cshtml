@@ -1,0 +1,92 @@
+﻿@model IEnumerable<Registration.Models.Student>
+@{
+    ViewData["Title"] = "Student Registrations";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="text-primary">
+            <i class="bi bi-people"></i> Student Registrations
+        </h2>
+        <a asp-action="Create" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Add New Student
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover table-striped mb-0">
+                <thead class="table-responsive-md">
+                    <tr>
+                        <th>Name</th>
+                        <th>Date of Birth</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th style="width: 370px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var student in Model)
+                    {
+                        <tr>
+                            <td>@student.Name</td>
+                            <td>@student.DateOfBirth.ToShortDateString()</td>
+                            <td>@student.Email</td>
+                            <td>@student.PhoneNo</td>
+                            <td>
+                                <a asp-action="Details" asp-route-id="@student.Id" class="btn btn-sm btn-info text-white">Details</a>
+                                <a asp-action="Edit" asp-route-id="@student.Id" class="btn btn-sm btn-warning text-white">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@student.Id" class="btn btn-sm btn-danger">Delete</a>
+                                <button class="btn btn-sm btn-outline-primary map-btn ms-1" data-id="@student.Id">
+                                    Map Course
+                                </button>
+
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Popup container -->
+<div id="popupContainer"></div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        // Load popup on Map Course button click
+        $(document).on("click", ".map-btn", function () {
+            var studentId = $(this).data("id");
+            $.get("/Student/MapCourses?studentId=" + studentId, function (data) {
+                $("#popupContainer").html(data);
+            });
+        });
+
+        // Close popup
+        $(document).on("click", ".closePopup", function () {
+            $("#popupContainer").empty();
+        });
+
+        // Toggle course checkbox change
+        $(document).on("change", ".courseCheckbox", function () {
+            var studentId = $(this).data("student");
+            var courseId = $(this).val();
+            var isChecked = $(this).is(":checked");
+
+            $.ajax({
+                url: "/Student/ToggleCourse",
+                type: "POST",
+                data: { studentId: studentId, courseId: courseId, isChecked: isChecked },
+                success: function () {
+                    console.log("Mapping updated");
+                },
+                error: function (xhr) {
+                    console.error("Error saving mapping", xhr);
+                }
+            });
+        });
+    </script>
+}

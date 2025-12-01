@@ -1,0 +1,32 @@
+﻿@{
+    var student = ViewBag.Student as Registration.Models.Student;
+    var courses = ViewBag.Courses as List<Registration.Models.Course>;
+    var mappedCourseIds = student.StudentCourseMappings.Select(sc => sc.CourseId).ToList();
+}
+
+<div class="modal show" style="display:block; background: rgba(0,0,0,0.4)">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-warning text-white-50">
+                <h5 class="modal-title">Assign Courses to @student.Name</h5>
+            </div>
+            <div class="modal-body">
+                @foreach (var course in courses)
+                {
+                    var isChecked = mappedCourseIds.Contains(course.Id) ? "checked" : "";
+                    <div class="form-check mb-2">
+                        <input class="form-check-input courseCheckbox"
+                               type="checkbox"
+                               value="@course.Id"
+                               data-student="@student.Id"
+                               @isChecked />
+                        <label class="form-check-label">@course.Title</label>
+                    </div>
+                }
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary closePopup">Close</button>
+            </div>
+        </div>
+    </div>
+</div>

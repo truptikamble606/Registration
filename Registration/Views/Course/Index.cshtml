@@ -1,0 +1,42 @@
+﻿@model IEnumerable<Registration.Models.Course>
+
+@{
+    ViewData["Title"] = "Course List";
+}
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between">
+        <h5 class="card-title">Courses</h5>
+        <a href="/Course/Create" class="btn btn-primary">
+            <i class="bx bx-plus"></i> Add Course
+        </a>
+    </div>
+
+    <div class="table-responsive text-nowrap">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Duration (Weeks)</th>
+                    <th>Fee</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody class="table-border-bottom-0">
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Title</td>
+                        <td>@item.DurationWeeks</td>
+                        <td>$@item.Fee</td>
+                        <td>
+                            <a href="/Course/Details/@item.Id" class="btn btn-sm btn-info">View</a>
+                            <a href="/Course/Edit/@item.Id" class="btn btn-sm btn-warning">Edit</a>
+                            <a href="/Course/Delete/@item.Id" class="btn btn-sm btn-danger">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

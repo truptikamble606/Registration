@@ -1,0 +1,25 @@
+﻿@model Registration.Models.Course
+
+@{
+    ViewData["Title"] = "Delete Course";
+}
+
+<div class="card">
+    <div class="card-header bg-danger text-white">
+        <h5>Delete Course</h5>
+    </div>
+
+    <div class="card-body">
+        <p>Are you sure you want to delete this course?</p>
+
+        <p><strong>@Model.Title</strong></p>
+        <p>@Model.Description</p>
+
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="Id" />
+
+            <button type="submit" class="btn btn-danger">Delete</button>
+            <a href="/Course/Index" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

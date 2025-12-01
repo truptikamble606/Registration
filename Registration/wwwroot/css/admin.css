@@ -1,0 +1,47 @@
+/* Light Blue Sidebar */
+#sidebar-wrapper {
+    width: 250px;
+    background-color: lightpink;
+    min-height: 100vh;
+}
+
+    #sidebar-wrapper .list-group-item {
+        background-color: lightpink;
+        color: #345;
+        border: none;
+    }
+
+        #sidebar-wrapper .list-group-item:hover {
+            background-color: #d0e7fb;
+            color: #234;
+        }
+
+    #sidebar-wrapper .sidebar-heading {
+        color: #234;
+    }
+
+/* Page wrapper */
+#wrapper {
+    display: flex;
+    width: 100%;
+}
+
+/* Page content */
+#page-content-wrapper {
+    background:#d0e7fb;
+    flex: 1;
+}
+
+/* Top Navbar */
+.navbar-custom {
+    background: #ffffff;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Footer */
+.footer-custom {
+    background: #ffffff;
+    border-top: 1px solid #ddd;
+    padding: 15px 0;
+    color: #666;
+}
