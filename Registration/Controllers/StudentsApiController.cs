@@ -122,7 +122,7 @@ namespace Registration.Controllers.API
 
             _context.Students.Remove(student);
             await _context.SaveChangesAsync();
-            return NoContent();
+            return Ok(new { message = "Student deleted successfully" });
         }
 
         // Helper method to save files
